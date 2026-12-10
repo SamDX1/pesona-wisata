@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesona Wisata Indonesia - Modern Light Luxury</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- External Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        if (typeof tailwind !== 'undefined') {
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        },
+                        gold: {
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        };
+        }
+    </script>
+</head>
+<body class="relative min-h-screen flex flex-col">
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 max-w-sm"></div>
+
+    <!-- WELCOME GATE / LANDING OVERLAY -->
+    <div id="welcomeGate" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 transition-opacity duration-700">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center opacity-25"></div>
+        <div class="relative z-10 text-center px-6 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-300 mb-6 backdrop-blur-md">
+                <i class="fa-solid fa-crown text-sm"></i>
+                <span class="text-xs font-semibold uppercase tracking-widest">Portal Wisata Nusantara Premium</span>
+            </div>
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                Jelajahi Kemewahan <br><span class="text-gradient-gold">Pesona Indonesia</span>
+            </h1>
+            <p class="text-emerald-100/90 text-base sm:text-lg mb-8 max-w-xl mx-auto font-light">
+                Selamat datang di portal informasi & pemesanan resmi destinasi alam, bahari, warisan budaya, dan kekayaan kuliner khas Nusantara.
+            </p>
+            <button onclick="enterApp()" class="px-8 py-4 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-emerald-950 font-bold rounded-2xl shadow-xl shadow-gold-600/30 hover:shadow-gold-500/50 transition-all duration-300 transform hover:-translate-y-1 flex items-center gap-3 mx-auto">
+                <span>MULAI JELAJAHI</span>
+                <i class="fa-solid fa-arrow-right-long text-lg"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-emerald-900/10 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="showTab('home')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-800 to-emerald-600 flex items-center justify-center text-gold-400 shadow-md">
+                        <i class="fa-solid fa-compass text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold text-emerald-950 tracking-tight block">PESONA <span class="text-gold-600">INDONESIA</span></span>
+                        <span class="text-[10px] text-emerald-700 font-semibold uppercase tracking-widest block -mt-1">Wisata Nusantara</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <button onclick="showTab('home')" id="nav-home" class="nav-btn px-3 lg:px-4 py-2 rounded-xl font-medium text-sm transition-all text-emerald-900 hover:bg-emerald-50">
+                        <i class="fa-solid fa-house mr-1.5 text-xs text-gold-600"></i> Beranda
+                    </button>
+                    <button onclick="showTab('alam')" id="nav-alam" class="nav-btn px-3 lg:px-4 py-2 rounded-xl font-medium text-sm transition-all text-emerald-900 hover:bg-emerald-50">
+                        <i class="fa-solid fa-mountain-sun mr-1.5 text-xs text-emerald-600"></i> Wisata Alam
+                    </button>
+                    <button onclick="showTab('bahari')" id="nav-bahari" class="nav-btn px-3 lg:px-4 py-2 rounded-xl font-medium text-sm transition-all text-emerald-900 hover:bg-emerald-50">
+                        <i class="fa-solid fa-water mr-1.5 text-xs text-emerald-600"></i> Wisata Bahari
+                    </button>
+                    <button onclick="showTab('heritage')" id="nav-heritage" class="nav-btn px-3 lg:px-4 py-2 rounded-xl font-medium text-sm transition-all text-emerald-900 hover:bg-emerald-50">
+                        <i class="fa-solid fa-landmark mr-1.5 text-xs text-emerald-600"></i> Heritage
+                    </button>
+                    <button onclick="showTab('kuliner')" id="nav-kuliner" class="nav-btn px-3 lg:px-4 py-2 rounded-xl font-medium text-sm transition-all text-emerald-900 hover:bg-emerald-50">
+                        <i class="fa-solid fa-utensils mr-1.5 text-xs text-emerald-600"></i> Kuliner
+                    </button>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="toggleAudio()" id="bgmBtn" class="w-10 h-10 rounded-full border border-gold-500/30 bg-emerald-50 text-emerald-800 flex items-center justify-center hover:bg-gold-50 hover:text-gold-700 transition" title="Musik Latar">
+                        <i class="fa-solid fa-music"></i>
+                    </button>
+                    <button onclick="openOrdersHistoryModal()" class="relative px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-900/15 font-semibold text-sm rounded-xl transition flex items-center gap-1.5" title="Tiket & Pesanan Saya">
+                        <i class="fa-solid fa-ticket text-gold-600"></i>
+                        <span class="hidden lg:inline">Tiket Saya</span>
+                        <span id="ordersBadgeCount" class="hidden -top-1.5 -right-1.5 absolute w-5 h-5 rounded-full bg-gold-500 text-emerald-950 text-[10px] font-extrabold flex items-center justify-center shadow">0</span>
+                    </button>
+                    <button onclick="openOrderModal(1)" class="px-3.5 py-2 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-emerald-950 font-bold text-sm rounded-xl transition shadow-md flex items-center gap-1.5">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span class="hidden sm:inline">Pesan Paket</span>
+                    </button>
+                    <button onclick="openCalcModal()" class="px-3 py-2 bg-emerald-800 hover:bg-emerald-900 text-white font-medium text-sm rounded-xl transition shadow-md flex items-center gap-2" title="Kalkulator Biaya">
+                        <i class="fa-solid fa-calculator text-gold-400"></i>
+                        <span class="hidden xl:inline">Kalkulator</span>
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden text-emerald-900 p-2">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Nav -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-emerald-900/10 bg-white/95 px-4 py-3 space-y-1">
+            <button onclick="showTab('home')" class="w-full text-left px-3 py-2 rounded-lg text-emerald-900 font-medium">Beranda</button>
+            <button onclick="showTab('alam')" class="w-full text-left px-3 py-2 rounded-lg text-emerald-900 font-medium">Wisata Alam</button>
+            <button onclick="showTab('bahari')" class="w-full text-left px-3 py-2 rounded-lg text-emerald-900 font-medium">Wisata Bahari</button>
+            <button onclick="showTab('heritage')" class="w-full text-left px-3 py-2 rounded-lg text-emerald-900 font-medium">Wisata Heritage</button>
+            <button onclick="showTab('kuliner')" class="w-full text-left px-3 py-2 rounded-lg text-emerald-900 font-medium">Wisata Kuliner</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- TAB 1: HOMEPAGE -->
+        <section id="tab-home" class="tab-content space-y-12">
+
+            <!-- AUTOMATIC SLIDER CAROUSEL -->
+            <div class="relative rounded-3xl overflow-hidden glass-card shadow-2xl border border-emerald-900/10 group">
+                <div id="carouselSlides" class="relative h-[320px] sm:h-[450px] md:h-[520px] w-full overflow-hidden">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide absolute inset-0 opacity-100 transition-opacity duration-1000 ease-in-out">
+                        <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=1600&q=80" alt="Raja Ampat" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-emerald-950/40 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-12 text-white">
+                            <span class="inline-block px-3 py-1 bg-gold-500 text-emerald-950 text-xs font-extrabold uppercase rounded-full mb-3 shadow">Wisata Bahari</span>
+                            <h2 class="font-serif text-3xl sm:text-5xl font-bold mb-2">Raja Ampat, Papua Barat</h2>
+                            <p class="text-emerald-100/90 max-w-2xl text-sm sm:text-base mb-4">Surga keanekaragaman hayati laut terbesar di dunia dengan panorama gugusan pulau karang karst yang megah.</p>
+                            <button onclick="openOrderModal(1)" class="px-5 py-2.5 bg-gold-500 hover:bg-gold-400 text-emerald-950 text-xs font-extrabold rounded-xl shadow transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-check"></i> Pesan Paket Sekarang
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
+                        <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=1600&q=80" alt="Borobudur" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-emerald-950/40 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-12 text-white">
+                            <span class="inline-block px-3 py-1 bg-gold-500 text-emerald-950 text-xs font-extrabold uppercase rounded-full mb-3 shadow">Wisata Heritage</span>
+                            <h2 class="font-serif text-3xl sm:text-5xl font-bold mb-2">Candi Borobudur, Jawa Tengah</h2>
+                            <p class="text-emerald-100/90 max-w-2xl text-sm sm:text-base mb-4">Monumen Buddha terbesar di dunia ciptaan Wangsa Syailendra abad ke-9 yang penuh keagungan sejarah.</p>
+                            <button onclick="openOrderModal(2)" class="px-5 py-2.5 bg-gold-500 hover:bg-gold-400 text-emerald-950 text-xs font-extrabold rounded-xl shadow transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-check"></i> Pesan Paket Sekarang
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
+                        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=80" alt="Bali" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-emerald-950/40 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-12 text-white">
+                            <span class="inline-block px-3 py-1 bg-gold-500 text-emerald-950 text-xs font-extrabold uppercase rounded-full mb-3 shadow">Wisata Alam & Budaya</span>
+                            <h2 class="font-serif text-3xl sm:text-5xl font-bold mb-2">Ubud & Tanah Lot, Bali</h2>
+                            <p class="text-emerald-100/90 max-w-2xl text-sm sm:text-base mb-4">Keseimbangan harmoni alam, persawahan terasering, serta spiritual kebudayaan Pulau Dewata.</p>
+                            <button onclick="openOrderModal(4)" class="px-5 py-2.5 bg-gold-500 hover:bg-gold-400 text-emerald-950 text-xs font-extrabold rounded-xl shadow transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-check"></i> Pesan Paket Sekarang
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="carousel-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
+                        <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1600&q=80" alt="Bromo" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-emerald-950/40 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-12 text-white">
+                            <span class="inline-block px-3 py-1 bg-gold-500 text-emerald-950 text-xs font-extrabold uppercase rounded-full mb-3 shadow">Wisata Gunung</span>
+                            <h2 class="font-serif text-3xl sm:text-5xl font-bold mb-2">Gunung Bromo, Jawa Timur</h2>
+                            <p class="text-emerald-100/90 max-w-2xl text-sm sm:text-base mb-4">Keindahan lautan pasir berbisik dan fenomena matahari terbit yang spektakuler di kawah Bromo.</p>
+                            <button onclick="openOrderModal(3)" class="px-5 py-2.5 bg-gold-500 hover:bg-gold-400 text-emerald-950 text-xs font-extrabold rounded-xl shadow transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-check"></i> Pesan Paket Sekarang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Auto Indicator & Controls -->
+                <div class="absolute bottom-4 right-6 flex items-center gap-3 z-20">
+                    <button onclick="toggleCarouselPause()" id="pauseBtn" class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-gold-500 hover:text-emerald-950 transition flex items-center justify-center">
+                        <i class="fa-solid fa-pause text-xs"></i>
+                    </button>
+                    <div class="flex gap-2 bg-emerald-950/50 backdrop-blur-md px-3 py-2 rounded-full border border-white/10">
+                        <button onclick="goToSlide(0)" class="dot-indicator w-6 h-3 rounded-full bg-gold-400 transition-all"></button>
+                        <button onclick="goToSlide(1)" class="dot-indicator w-3 h-3 rounded-full bg-white/40 hover:bg-white transition-all"></button>
+                        <button onclick="goToSlide(2)" class="dot-indicator w-3 h-3 rounded-full bg-white/40 hover:bg-white transition-all"></button>
+                        <button onclick="goToSlide(3)" class="dot-indicator w-3 h-3 rounded-full bg-white/40 hover:bg-white transition-all"></button>
+                    </div>
+                </div>
+
+                <!-- Automatic Slide Progress Bar -->
+                <div class="absolute bottom-0 left-0 right-0 h-1 bg-emerald-950/40">
+                    <div id="carouselProgress" class="h-full bg-gradient-to-r from-gold-400 to-gold-600 animate-progress"></div>
+                </div>
+            </div>
+
+            <!-- SEARCH ENGINE & FILTER SECTION -->
+            <div class="glass-card p-6 sm:p-8 rounded-3xl space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-emerald-950">Cari & Pesan Destinasi Impian Anda</h3>
+                        <p class="text-sm text-emerald-800/80">Pilih dari 20+ destinasi favorit, tentukan tanggal berangkat, dan bayar langsung</p>
+                    </div>
+                    <!-- Quick Badges -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterCategory('All', this)" class="category-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-800 text-white shadow">Semua</button>
+                        <button onclick="filterCategory('Alam', this)" class="category-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900 hover:bg-emerald-200">Alam</button>
+                        <button onclick="filterCategory('Bahari', this)" class="category-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900 hover:bg-emerald-200">Bahari</button>
+                        <button onclick="filterCategory('Heritage', this)" class="category-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900 hover:bg-emerald-200">Heritage</button>
+                        <button onclick="filterCategory('Kuliner', this)" class="category-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900 hover:bg-emerald-200">Kuliner</button>
+                    </div>
+                </div>
+
+                <!-- Search Input Bar -->
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-emerald-700 text-lg"></i>
+                    <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Ketik nama tempat atau lokasi (contoh: Labuan Bajo, Jogja, Rendang)..."
+                        class="w-full pl-12 pr-4 py-4 rounded-2xl bg-emerald-50/50 border border-emerald-900/15 focus:border-gold-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold-500/20 text-emerald-950 placeholder-emerald-800/50 transition">
+                </div>
+
+                <!-- Destination Grid Live Results -->
+                <div id="searchResultsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
+                    <!-- Dynamic Items Injected Here via JS -->
+                </div>
+            </div>
+
+            <!-- VIDEO PROMO BANNER -->
+            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-emerald-900 to-emerald-950 text-white p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8 border border-gold-500/30">
+                <div class="space-y-4 max-w-2xl">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold border border-gold-400/30">
+                        <i class="fa-solid fa-circle-play"></i> Video Promosi Resmi
+                    </span>
+                    <h3 class="font-serif text-3xl sm:text-4xl font-bold text-white">Wonderful Indonesia: The Journey Beyond</h3>
+                    <p class="text-emerald-100/80 text-sm sm:text-base leading-relaxed">Saksikan keindahan sinematik lanskap Nusantara, kearifan lokal suku-suku daerah, dan kekayaan alam yang memukau dunia.</p>
+                </div>
+                <button onclick="openVideoModal()" class="shrink-0 w-16 h-16 rounded-full bg-gradient-to-tr from-gold-400 to-gold-600 text-emerald-950 flex items-center justify-center text-xl shadow-xl hover:scale-110 transition duration-300 group">
+                    <i class="fa-solid fa-play ml-1 group-hover:scale-125 transition duration-300"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- TAB 2: WISATA ALAM -->
+        <section id="tab-alam" class="tab-content hidden space-y-8">
+            <div class="border-b border-emerald-900/10 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-gold-600 font-bold text-xs uppercase tracking-widest">Kategori 1</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emerald-950">Wisata Alam Nusantara</h2>
+                    <p class="text-emerald-800/80 mt-2">Daftar gunung, kawah, dan keajaiban pegunungan Indonesia dengan informasi fitur utama.</p>
+                </div>
+                <button onclick="openOrderModal(3)" class="px-5 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold rounded-xl shadow transition shrink-0">
+                    <i class="fa-solid fa-calendar-check mr-1.5 text-gold-400"></i> Pesan Paket Alam
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="glass-card p-6 sm:p-8 rounded-3xl space-y-6 border-l-4 border-l-emerald-700">
+                    <h3 class="font-serif text-2xl font-bold text-emerald-950 flex items-center gap-3">
+                        <i class="fa-solid fa-list-ol text-gold-600"></i>
+                        Destinasi Alam Unggulan (Peringkat Popularitas)
+                    </h3>
+                    <ol class="space-y-4 list-decimal list-inside text-emerald-900 font-medium">
+                        <li class="p-3 bg-emerald-50/60 rounded-xl border border-emerald-900/5">
+                            <span class="font-bold text-emerald-950">Taman Nasional Bromo Tengger Semeru (Jawa Timur)</span>
+                            <p class="text-xs text-emerald-800/80 mt-1 pl-6">Kawah aktif ikonik, lautan pasir berbisik, serta pemandangan sunrise Pananjakan.</p>
+                        </li>
+                        <li class="p-3 bg-emerald-50/60 rounded-xl border border-emerald-900/5">
+                            <span class="font-bold text-emerald-950">Kawah Ijen (Jawa Timur)</span>
+                            <p class="text-xs text-emerald-800/80 mt-1 pl-6">Fenomena langka <em>Blue Fire</em> (Api Biru) dan danau kawah asam terbesar di dunia.</p>
+                        </li>
+                        <li class="p-3 bg-emerald-50/60 rounded-xl border border-emerald-900/5">
+                            <span class="font-bold text-emerald-950">Gunung Rinjani &amp; Segara Anak (Lombok, NTB)</span>
+                            <p class="text-xs text-emerald-800/80 mt-1 pl-6">Gunung berapi tertinggi kedua di Indonesia dengan danau kawah spektakuler.</p>
+                        </li>
+                        <li class="p-3 bg-emerald-50/60 rounded-xl border border-emerald-900/5">
+                            <span class="font-bold text-emerald-950">Danau Toba &amp; Samosir (Sumatera Utara)</span>
+                            <p class="text-xs text-emerald-800/80 mt-1 pl-6">Danau vulkanik terluas di Asia Tenggara hasil letusan supervolcano masa purba.</p>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="glass-card p-6 sm:p-8 rounded-3xl space-y-6 border-l-4 border-l-gold-500">
+                    <h3 class="font-serif text-2xl font-bold text-emerald-950 flex items-center gap-3">
+                        <i class="fa-solid fa-tree text-emerald-700"></i>
+                        Aktivitas &amp; Fasilitas Wisata Alam
+                    </h3>
+                    <ul class="space-y-3 text-emerald-900">
+                        <li class="flex items-start gap-3">
+                            <span class="w-2 h-2 rounded-full bg-gold-500 mt-2 shrink-0"></span>
+                            <div>
+                                <strong class="text-emerald-950">Trekking &amp; Mendaki Gunung:</strong> Jalur pendakian resmi dengan pemandu lokal profesional (<em>ranger</em>).
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-2 h-2 rounded-full bg-gold-500 mt-2 shrink-0"></span>
+                            <div>
+                                <strong class="text-emerald-950">Fotografi Sunrise &amp; Sunset:</strong> Spot foto panorama terbaik untuk mengabadikan momen lanskap.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-2 h-2 rounded-full bg-gold-500 mt-2 shrink-0"></span>
+                            <div>
+                                <strong class="text-emerald-950">Area Camping &amp; Glamping Mewah:</strong> Fasilitas menginap alam terbuka berstandar kenyamanan tinggi.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-2 h-2 rounded-full bg-gold-500 mt-2 shrink-0"></span>
+                            <div>
+                                <strong class="text-emerald-950">Ekowisata Konservasi:</strong> Tur konservasi flora dan fauna langka khas hutan hujan tropis.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: WISATA BAHARI -->
+        <section id="tab-bahari" class="tab-content hidden space-y-8">
+            <div class="border-b border-emerald-900/10 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-gold-600 font-bold text-xs uppercase tracking-widest">Kategori 2</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emerald-950">Wisata Bahari &amp; Kelautan</h2>
+                    <p class="text-emerald-800/80 mt-2">Data lengkap pulau, spot penyelaman (diving), dan pantai terbaik di Nusantara.</p>
+                </div>
+                <button onclick="openOrderModal(1)" class="px-5 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold rounded-xl shadow transition shrink-0">
+                    <i class="fa-solid fa-calendar-check mr-1.5 text-gold-400"></i> Pesan Paket Bahari
+                </button>
+            </div>
+
+            <div class="glass-card rounded-3xl overflow-hidden shadow-lg border border-emerald-900/10">
+                <div class="p-6 bg-emerald-900 text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <h3 class="font-serif text-xl font-bold text-gold-300">Tabel Informasi Wisata Bahari Indonesia</h3>
+                    <span class="text-xs bg-emerald-800 px-3 py-1 rounded-full border border-emerald-700">Terperinci &amp; Interaktif</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm text-emerald-950">
+                        <thead class="bg-emerald-50 text-xs uppercase font-bold text-emerald-900 border-b border-emerald-900/10">
+                            <tr>
+                                <th class="p-4">No</th>
+                                <th class="p-4">Nama Destinasi</th>
+                                <th class="p-4">Lokasi Provinsi</th>
+                                <th class="p-4">Daya Tarik Utama</th>
+                                <th class="p-4">Visibilitas Air</th>
+                                <th class="p-4">Aksesibilitas</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-emerald-900/10 bg-white/70">
+                            <tr class="hover:bg-emerald-50/80 transition">
+                                <td class="p-4 font-bold text-gold-700">01</td>
+                                <td class="p-4 font-semibold">Raja Ampat</td>
+                                <td class="p-4">Papua Barat</td>
+                                <td class="p-4">75% Spesies Terumbu Karang Dunia</td>
+                                <td class="p-4"><span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold">Sangat Tinggi (30m+)</span></td>
+                                <td class="p-4">Pesawat + Kapal Speedboat</td>
+                            </tr>
+                            <tr class="hover:bg-emerald-50/80 transition">
+                                <td class="p-4 font-bold text-gold-700">02</td>
+                                <td class="p-4 font-semibold">Taman Nasional Komodo</td>
+                                <td class="p-4">Nusa Tenggara Timur</td>
+                                <td class="p-4">Pink Beach &amp; Manta Point Diving</td>
+                                <td class="p-4"><span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold">Tinggi (20m - 25m)</span></td>
+                                <td class="p-4">Penerbangan Langsung ke LBJ</td>
+                            </tr>
+                            <tr class="hover:bg-emerald-50/80 transition">
+                                <td class="p-4 font-bold text-gold-700">03</td>
+                                <td class="p-4 font-semibold">Taman Laut Bunaken</td>
+                                <td class="p-4">Sulawesi Utara</td>
+                                <td class="p-4">Dinding Karang Raksasa (Vertical Wall)</td>
+                                <td class="p-4"><span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold">Sangat Tinggi (25m+)</span></td>
+                                <td class="p-4">Penerbangan Manado + Boat</td>
+                            </tr>
+                            <tr class="hover:bg-emerald-50/80 transition">
+                                <td class="p-4 font-bold text-gold-700">04</td>
+                                <td class="p-4 font-semibold">Kepulauan Derawan</td>
+                                <td class="p-4">Kalimantan Timur</td>
+                                <td class="p-4">Berenang Bersama Ubur-ubur Tak Menyengat</td>
+                                <td class="p-4"><span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold">Tinggi (20m)</span></td>
+                                <td class="p-4">Bandara Berau + Speedboat</td>
+                            </tr>
+                            <tr class="hover:bg-emerald-50/80 transition">
+                                <td class="p-4 font-bold text-gold-700">05</td>
+                                <td class="p-4 font-semibold">Pulau Weh (Sabang)</td>
+                                <td class="p-4">ACEH</td>
+                                <td class="p-4">Taman Laut Rubiah &amp; Titik Nol KM</td>
+                                <td class="p-4"><span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold">Tinggi (15m - 20m)</span></td>
+                                <td class="p-4">Kapal Cepat dari Banda Aceh</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: WISATA HERITAGE -->
+        <section id="tab-heritage" class="tab-content hidden space-y-8">
+            <div class="border-b border-emerald-900/10 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-gold-600 font-bold text-xs uppercase tracking-widest">Kategori 3</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emerald-950">Warisan Budaya &amp; Heritage</h2>
+                    <p class="text-emerald-800/80 mt-2">Eksplorasi candi bersejarah dan arsitektur budaya melalui tampilan multi-frame visual.</p>
+                </div>
+                <button onclick="openOrderModal(2)" class="px-5 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold rounded-xl shadow transition shrink-0">
+                    <i class="fa-solid fa-calendar-check mr-1.5 text-gold-400"></i> Pesan Paket Heritage
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-3xl overflow-hidden group hover:shadow-xl transition border border-gold-500/20">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=800&q=80" alt="Candi Borobudur" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-3 left-3 bg-emerald-900/80 text-gold-300 text-xs px-3 py-1 rounded-full backdrop-blur-md">Frame 1: Candi Borobudur</div>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <h4 class="font-serif text-xl font-bold text-emerald-950">Kemegahan Borobudur</h4>
+                        <p class="text-xs text-emerald-800/80 leading-relaxed">Situs warisan dunia UNESCO dengan relief terukir indah yang menceritakan ajaran kehidupan abad ke-9.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl overflow-hidden group hover:shadow-xl transition border border-gold-500/20">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1609946782701-1b9134a36f1b?auto=format&fit=crop&w=800&q=80" alt="Candi Prambanan" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-3 left-3 bg-emerald-900/80 text-gold-300 text-xs px-3 py-1 rounded-full backdrop-blur-md">Frame 2: Candi Prambanan</div>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <h4 class="font-serif text-xl font-bold text-emerald-950">Eksotika Prambanan</h4>
+                        <p class="text-xs text-emerald-800/80 leading-relaxed">Kompleks candi Hindu terbesar di Indonesia berarsitektur menjulang tinggi nan anggun khas Kerajaan Mataram Kuno.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl overflow-hidden group hover:shadow-xl transition border border-gold-500/20">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80" alt="Tana Toraja" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-3 left-3 bg-emerald-900/80 text-gold-300 text-xs px-3 py-1 rounded-full backdrop-blur-md">Frame 3: Tana Toraja</div>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <h4 class="font-serif text-xl font-bold text-emerald-950">Kebudayaan Toraja</h4>
+                        <p class="text-xs text-emerald-800/80 leading-relaxed">Rumah adat Tongkonan beratap perahu serta tradisi ritual pemakaman leluhur unik di Sulawesi Selatan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: WISATA KULINER -->
+        <section id="tab-kuliner" class="tab-content hidden space-y-8">
+            <div class="border-b border-emerald-900/10 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-gold-600 font-bold text-xs uppercase tracking-widest">Kategori 4</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emerald-950">Kekayaan Kuliner Khas</h2>
+                    <p class="text-emerald-800/80 mt-2">Sensasi kelezatan cita rasa otentik rempah Nusantara beserta peta lokasi &amp; resep.</p>
+                </div>
+                <button onclick="openOrderModal(7)" class="px-5 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold rounded-xl shadow transition shrink-0">
+                    <i class="fa-solid fa-calendar-check mr-1.5 text-gold-400"></i> Pesan Tur Kuliner
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="glass-card p-6 sm:p-8 rounded-3xl space-y-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-2xl overflow-hidden shrink-0 shadow-md">
+                            <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?auto=format&fit=crop&w=300&q=80" alt="Rendang Minangkabau" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <span class="px-2.5 py-0.5 bg-gold-100 text-gold-800 text-xs font-bold rounded-full">Makanan Terenak Dunia</span>
+                            <h3 class="font-serif text-2xl font-bold text-emerald-950 mt-1">Rendang Minangkabau</h3>
+                            <p class="text-xs text-emerald-700">Padang, Sumatera Barat</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-sm text-emerald-900">
+                        <h4 class="font-bold text-emerald-950 flex items-center gap-2">
+                            <i class="fa-solid fa-mortar-pestle text-gold-600"></i> Rahasia Rempah Utama:
+                        </h4>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <span class="p-2 bg-emerald-50 rounded-lg">✓ Santan Kelapa Pekat</span>
+                            <span class="p-2 bg-emerald-50 rounded-lg">✓ Cabai Merah &amp; Lengkuas</span>
+                            <span class="p-2 bg-emerald-50 rounded-lg">✓ Serai &amp; Daun Jeruk Purut</span>
+                            <span class="p-2 bg-emerald-50 rounded-lg">✓ Asam Kandis &amp; Kunyit</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-3xl space-y-3">
+                    <div class="flex items-center justify-between px-2">
+                        <h4 class="font-serif font-bold text-emerald-950 flex items-center gap-2">
+                            <i class="fa-solid fa-map-location-dot text-emerald-700"></i> Peta Pusat Kuliner Padang
+                        </h4>
+                        <span class="text-xs text-emerald-700 font-semibold">iFrame Interaktif</span>
+                    </div>
+                    <div class="w-full h-[260px] rounded-2xl overflow-hidden border border-emerald-900/10">
+                        <iframe
+                            class="w-full h-full border-0"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d255306.8407887309!2d100.285816!3d-0.94924!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2fd4b942e613239d%3A0x3039d80b220cc30!2sPadang%2C%20Padang%20City%2C%20West%20Sumatra!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-emerald-950 text-white border-t border-gold-500/30 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-compass text-gold-400 text-xl"></i>
+                        <span class="font-serif text-xl font-bold tracking-tight text-white">PESONA <span class="text-gold-400">INDONESIA</span></span>
+                    </div>
+                    <p class="text-xs text-emerald-200/70 leading-relaxed">Portal wisata resmi berkualitas tinggi untuk mempromosikan keindahan kebudayaan &amp; alam Indonesia.</p>
+                </div>
+                <div>
+                    <h5 class="text-sm font-bold text-gold-400 mb-3 uppercase tracking-wider">Kategori Wisata</h5>
+                    <ul class="space-y-2 text-xs text-emerald-200/80">
+                        <li><a href="#tab-alam" onclick="showTab('alam'); return false;" class="hover:text-gold-300">Wisata Alam &amp; Gunung</a></li>
+                        <li><a href="#tab-bahari" onclick="showTab('bahari'); return false;" class="hover:text-gold-300">Wisata Bahari &amp; Pantai</a></li>
+                        <li><a href="#tab-heritage" onclick="showTab('heritage'); return false;" class="hover:text-gold-300">Warisan Candi &amp; Budaya</a></li>
+                        <li><a href="#tab-kuliner" onclick="showTab('kuliner'); return false;" class="hover:text-gold-300">Kuliner Khas Daerah</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-sm font-bold text-gold-400 mb-3 uppercase tracking-wider">Fitur Interaktif</h5>
+                    <ul class="space-y-2 text-xs text-emerald-200/80">
+                        <li><button onclick="openOrderModal(1)" class="hover:text-gold-300">Pesan Paket &amp; Bayar Langsung</button></li>
+                        <li><button onclick="openOrdersHistoryModal()" class="hover:text-gold-300">Cek E-Tiket Saya</button></li>
+                        <li><button onclick="openCalcModal()" class="hover:text-gold-300">Kalkulator Biaya Trip</button></li>
+                        <li><button onclick="openVideoModal()" class="hover:text-gold-300">Video Promo Sinematik</button></li>
+                        <li><button onclick="toggleAudio()" class="hover:text-gold-300">Musik Instrumen Nusantara</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-sm font-bold text-gold-400 mb-3 uppercase tracking-wider">Layanan Pemesanan</h5>
+                    <p class="text-xs text-emerald-200/70">Dukungan pilih tanggal keberangkatan fleksibel dan pembayaran instan via QRIS, Virtual Account, E-Wallet, serta Kartu Kredit.</p>
+                </div>
+            </div>
+            <div class="border-t border-emerald-900 pt-6 text-center text-xs text-emerald-300/60">
+                &copy; 2026 Pesona Wisata Indonesia. Light Luxury Emerald-Gold Edition.
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: VIDEO PROMO MODAL -->
+    <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="relative w-full max-w-4xl bg-emerald-950 rounded-3xl overflow-hidden border border-gold-500/30 shadow-2xl">
+            <button onclick="closeVideoModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/20 text-white hover:bg-gold-500 hover:text-emerald-950 transition flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="p-4 sm:p-6 border-b border-emerald-900">
+                <h3 class="font-serif text-xl font-bold text-gold-400">Wonderful Indonesia Official Trailer</h3>
+            </div>
+            <div class="aspect-video w-full">
+                <iframe id="videoIframe" class="w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: TRIP ESTIMATION CALCULATOR MODAL -->
+    <div id="calcModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="relative w-full max-w-lg glass-card rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-emerald-900/10 pb-4">
+                <h3 class="font-serif text-2xl font-bold text-emerald-950 flex items-center gap-2">
+                    <i class="fa-solid fa-calculator text-gold-600"></i> Estimasi Biaya Wisata
+                </h3>
+                <button onclick="closeCalcModal()" class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-900 flex items-center justify-center hover:bg-gold-500 hover:text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-emerald-950 uppercase mb-1">Jumlah Wisatawan (Orang)</label>
+                    <input type="number" id="calcPersons" value="2" min="1" class="w-full px-4 py-3 rounded-xl bg-emerald-50/60 border border-emerald-900/15 focus:border-gold-500 focus:outline-none font-bold text-emerald-950">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-emerald-950 uppercase mb-1">Durasi Liburan (Hari)</label>
+                    <input type="number" id="calcDays" value="3" min="1" class="w-full px-4 py-3 rounded-xl bg-emerald-50/60 border border-emerald-900/15 focus:border-gold-500 focus:outline-none font-bold text-emerald-950">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-emerald-950 uppercase mb-1">Kelas Penginapan / Hotel</label>
+                    <select id="calcHotel" class="w-full px-4 py-3 rounded-xl bg-emerald-50/60 border border-emerald-900/15 focus:border-gold-500 focus:outline-none font-bold text-emerald-950">
+                        <option value="300000">Bintang 3 / Homestay (Rp 300.000 / malam)</option>
+                        <option value="750000" selected>Bintang 4 Luxury (Rp 750.000 / malam)</option>
+                        <option value="1800000">Resort Mewah / Bintang 5 (Rp 1.800.000 / malam)</option>
+                    </select>
+                </div>
+                <button onclick="calculateTripCost()" class="w-full py-4 bg-gradient-to-r from-emerald-800 to-emerald-900 text-white font-bold rounded-xl shadow-lg hover:from-emerald-900 hover:to-emerald-950 transition">
+                    HITUNG ESTIMASI SEKARANG
+                </button>
+
+                <div id="calcResult" class="hidden p-4 rounded-2xl bg-gradient-to-r from-gold-500/10 to-gold-600/20 border border-gold-500/30 text-center space-y-3">
+                    <div>
+                        <span class="text-xs text-emerald-900 font-bold uppercase tracking-wider block">Total Perkiraan Biaya</span>
+                        <span id="calcTotalText" class="font-serif text-3xl font-extrabold text-gold-700 mt-1 block">Rp 0</span>
+                        <span class="text-[10px] text-emerald-800/70 mt-1 block">*Termasuk penginapan, makan, dan tiket masuk lokasi</span>
+                    </div>
+                    <button onclick="proceedToOrderFromCalc()" class="w-full py-2.5 bg-gold-500 hover:bg-gold-600 text-emerald-950 font-bold text-xs rounded-xl transition">
+                        Lanjut Pesan &amp; Pilih Tanggal <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: ORDER, PILIH TANGGAL & PEMBAYARAN LANGSUNG -->
+    <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="relative w-full max-w-2xl glass-card rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
+            <!-- Header -->
+            <div class="flex items-center justify-between border-b border-emerald-900/10 pb-4">
+                <div>
+                    <h3 class="font-serif text-2xl font-bold text-emerald-950 flex items-center gap-2">
+                        <i class="fa-solid fa-suitcase-rolling text-gold-600"></i> Pemesanan Paket Wisata
+                    </h3>
+                    <div class="flex items-center gap-4 mt-2">
+                        <div id="stepIndicator1" class="flex items-center gap-1.5 text-xs font-bold text-emerald-950">
+                            <span class="w-6 h-6 rounded-full bg-gold-500 text-emerald-950 flex items-center justify-center font-extrabold">1</span>
+                            <span>Tanggal &amp; Data</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-[10px] text-emerald-800/40"></i>
+                        <div id="stepIndicator2" class="flex items-center gap-1.5 text-xs font-medium text-emerald-800/50">
+                            <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800/60 flex items-center justify-center font-bold">2</span>
+                            <span>Bayar Langsung</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-[10px] text-emerald-800/40"></i>
+                        <div id="stepIndicator3" class="flex items-center gap-1.5 text-xs font-medium text-emerald-800/50">
+                            <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800/60 flex items-center justify-center font-bold">3</span>
+                            <span>E-Tiket Lunas</span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="closeOrderModal()" class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-900 flex items-center justify-center hover:bg-gold-500 hover:text-white transition shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- STEP 1: FORM PILIH TANGGAL & DATA PEMESAN -->
+            <div id="orderStep1" class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-emerald-950 uppercase mb-1">Destinasi Wisata</label>
+                        <select id="orderDestination" onchange="updateOrderSummary()" class="w-full px-4 py-3 rounded-xl bg-emerald-50/60 border border-emerald-900/15 focus:border-gold-500 focus:outline-none font-semibold text-sm text-emerald-950"></select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-950 uppercase mb-1">Tanggal Keberangkatan</label>
+                        <input type="date" id="orderDate" onchange="updateOrderSummary()" class="w-full px-4 py-3 rounded-xl bg-emerald-50/60 border border-emerald-900/15 focus:border-gold-500 focus:outline-none font-semibold text-sm text-emerald-950">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-950 uppercase mb-1">Pilihan Paket Durasi</label>
+                        <select id="orderPackage" onchange="updateOrderSummary()" class="w-full px-4 py-3 rounded-xl bg-emerald-50/60 border border-emerald-900/15 focus:border-gold-500 focus:outline-none font-semibold text-sm text-emerald-950">
+                            <option value="1d">1 Hari (Day Trip) — 1x</option>
+                            <option value="2d1n">2 Hari 1 Malam — 1.75x</option>
+                            <option value="3d2n">3 Hari 2 Malam (VIP) — 2.5x</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-950 uppercase mb-1">Jumlah Peserta (Orang)</label>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="adjustOrderPersons(-1)" class="w-11 h-11 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-950 font-bold transition">-</button>
+                            <input type="number" id="orderPersons" value="2" min="1" max="50" oninput="updateOrderSummary()" class="w-full text-center px-3 py-2.5 rounded-xl bg-emerald-50/60 border border-emerald-900/15 focus:border-gold-500 focus:outline-none font-bold text-emerald-950">
+                            <button type="button" onclick="adjustOrderPersons(1)" class="w-11 h-11 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-950 font-bold transition">+</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-950 uppercase mb-1">Nama Lengkap Pemesan</label>
+                        <input type="text" id="orderName" placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl bg-emerald-50/60 border border-emerald-900/15 focus:border-gold-500 focus:outline-none text-sm text-emerald-950">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-950 uppercase mb-1">Email (Untuk E-Tiket)</label>
+                        <input type="email" id="orderEmail" placeholder="budi@email.com" class="w-full px-4 py-3 rounded-xl bg-emerald-50/60 border border-emerald-900/15 focus:border-gold-500 focus:outline-none text-sm text-emerald-950">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-950 uppercase mb-1">No. WhatsApp / HP</label>
+                        <input type="tel" id="orderPhone" placeholder="081234567890" class="w-full px-4 py-3 rounded-xl bg-emerald-50/60 border border-emerald-900/15 focus:border-gold-500 focus:outline-none text-sm text-emerald-950">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-emerald-950 uppercase mb-1">Catatan Khusus (Opsional)</label>
+                        <input type="text" id="orderNotes" placeholder="Contoh: Jemput di bandara / permintaan makanan halal" class="w-full px-4 py-2.5 rounded-xl bg-emerald-50/60 border border-emerald-900/15 focus:border-gold-500 focus:outline-none text-sm text-emerald-950">
+                    </div>
+                </div>
+
+                <!-- Live Summary Box -->
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-900/10 space-y-2 text-xs">
+                    <div class="flex justify-between text-emerald-900">
+                        <span class="font-bold" id="summaryDestName">-</span>
+                        <span id="summaryDateText" class="font-semibold text-gold-700">-</span>
+                    </div>
+                    <div class="flex justify-between text-emerald-800/80">
+                        <span id="summaryPkgText">-</span>
+                        <span id="summarySubtotal">Rp 0</span>
+                    </div>
+                    <div class="flex justify-between text-emerald-800/80">
+                        <span>Biaya Layanan &amp; Asuransi (2%)</span>
+                        <span id="summaryFee">Rp 0</span>
+                    </div>
+                    <div class="border-t border-emerald-900/10 pt-2 flex justify-between items-center">
+                        <span class="font-bold text-emerald-950 text-sm">Total Pembayaran</span>
+                        <span id="summaryTotal" class="font-serif text-xl font-extrabold text-gold-700">Rp 0</span>
+                    </div>
+                </div>
+
+                <button onclick="goToOrderStep(2)" class="w-full py-4 bg-gradient-to-r from-emerald-800 to-emerald-900 hover:from-emerald-900 hover:to-emerald-950 text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                    <span>LANJUT KE PEMBAYARAN</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- STEP 2: PEMBAYARAN LANGSUNG -->
+            <div id="orderStep2" class="hidden space-y-5">
+                <div class="p-4 rounded-2xl bg-emerald-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <p class="text-xs text-gold-300 font-bold" id="paySummaryTitle">-</p>
+                        <p class="text-xs text-emerald-100/80 mt-0.5" id="paySummaryMeta">-</p>
+                    </div>
+                    <div class="sm:text-right">
+                        <span class="text-[10px] uppercase tracking-wider text-emerald-200 block">Total Tagihan</span>
+                        <span id="payAmountDisplay" class="font-serif text-2xl font-extrabold text-gold-400">Rp 0</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between text-xs bg-gold-50 border border-gold-400/40 px-4 py-2.5 rounded-xl text-emerald-950">
+                    <span class="font-semibold"><i class="fa-regular fa-clock text-gold-600 mr-1.5"></i> Selesaikan pembayaran dalam</span>
+                    <span id="paymentTimer" class="font-mono font-extrabold text-gold-700 text-sm">15:00</span>
+                </div>
+
+                <!-- Payment Method Selector -->
+                <div>
+                    <label class="block text-xs font-bold text-emerald-950 uppercase mb-2">Pilih Metode Pembayaran Instan</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <button type="button" onclick="selectPaymentMethod('qris')" data-method="qris" class="pay-method-card active p-3 rounded-xl border border-emerald-900/15 text-center transition hover:border-gold-500">
+                            <i class="fa-solid fa-qrcode text-xl text-emerald-800 mb-1 block"></i>
+                            <span class="text-xs font-bold text-emerald-950">QRIS</span>
+                        </button>
+                        <button type="button" onclick="selectPaymentMethod('va')" data-method="va" class="pay-method-card p-3 rounded-xl border border-emerald-900/15 text-center transition hover:border-gold-500">
+                            <i class="fa-solid fa-building-columns text-xl text-emerald-800 mb-1 block"></i>
+                            <span class="text-xs font-bold text-emerald-950">Virtual Account</span>
+                        </button>
+                        <button type="button" onclick="selectPaymentMethod('ewallet')" data-method="ewallet" class="pay-method-card p-3 rounded-xl border border-emerald-900/15 text-center transition hover:border-gold-500">
+                            <i class="fa-solid fa-wallet text-xl text-emerald-800 mb-1 block"></i>
+                            <span class="text-xs font-bold text-emerald-950">E-Wallet</span>
+                        </button>
+                        <button type="button" onclick="selectPaymentMethod('card')" data-method="card" class="pay-method-card p-3 rounded-xl border border-emerald-900/15 text-center transition hover:border-gold-500">
+                            <i class="fa-regular fa-credit-card text-xl text-emerald-800 mb-1 block"></i>
+                            <span class="text-xs font-bold text-emerald-950">Kartu Kredit</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Payment Details Panels -->
+                <div id="payDetail-qris" class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-900/10 flex flex-col sm:flex-row items-center gap-5">
+                    <div class="w-32 h-32 bg-white p-2.5 rounded-2xl border border-emerald-900/15 shadow-sm shrink-0 flex flex-col items-center justify-center">
+                        <i class="fa-solid fa-qrcode text-7xl text-emerald-950"></i>
+                        <span class="text-[9px] font-bold tracking-widest text-emerald-700 mt-1">QRIS GPN</span>
+                    </div>
+                    <div class="space-y-1.5 text-xs text-emerald-900 text-center sm:text-left">
+                        <p class="font-bold text-sm text-emerald-950">Scan QRIS dengan Aplikasi Pembayaran Anda</p>
+                        <p>Mendukung BCA Mobile, Livin' Mandiri, GoPay, OVO, DANA, ShopeePay, dan LinkAja.</p>
+                        <p class="text-[11px] text-emerald-700 font-semibold">Klik tombol "Bayar Sekarang" setelah konfirmasi pembayaran.</p>
+                    </div>
+                </div>
+
+                <div id="payDetail-va" class="hidden p-5 rounded-2xl bg-emerald-50/70 border border-emerald-900/10 space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-950 mb-1">Pilih Bank Virtual Account</label>
+                        <select id="vaBankSelect" onchange="updateVANumber()" class="w-full px-3 py-2.5 rounded-xl bg-white border border-emerald-900/15 text-sm font-bold text-emerald-950">
+                            <option value="BCA">BCA Virtual Account</option>
+                            <option value="Mandiri">Mandiri Virtual Account</option>
+                            <option value="BNI">BNI Virtual Account</option>
+                            <option value="BRI">BRI BRIVA</option>
+                        </select>
+                    </div>
+                    <div class="p-3 bg-white rounded-xl border border-emerald-900/10 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-emerald-700 uppercase font-bold block">Nomor Virtual Account</span>
+                            <span id="vaNumberText" class="font-mono text-lg font-extrabold text-emerald-950">3901 8842 1902</span>
+                        </div>
+                        <button type="button" onclick="copyBookingCode(document.getElementById('vaNumberText').innerText)" class="px-3 py-1.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold rounded-lg">Salin</button>
+                    </div>
+                </div>
+
+                <div id="payDetail-ewallet" class="hidden p-5 rounded-2xl bg-emerald-50/70 border border-emerald-900/10 space-y-3">
+                    <label class="block text-xs font-bold text-emerald-950">Pilih Dompet Digital</label>
+                    <select id="ewalletSelect" class="w-full px-3 py-2.5 rounded-xl bg-white border border-emerald-900/15 text-sm font-bold text-emerald-950">
+                        <option value="GoPay">GoPay (Otomatis terhubung)</option>
+                        <option value="OVO">OVO Cash</option>
+                        <option value="DANA">DANA</option>
+                        <option value="ShopeePay">ShopeePay</option>
+                    </select>
+                    <p class="text-xs text-emerald-800/80">Notifikasi persetujuan pembayaran instan akan dikirim ke aplikasi E-Wallet Anda.</p>
+                </div>
+
+                <div id="payDetail-card" class="hidden p-5 rounded-2xl bg-emerald-50/70 border border-emerald-900/10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-emerald-950 mb-1">Nomor Kartu Kredit / Debit</label>
+                        <input type="text" id="cardNumberInput" placeholder="4532 •••• •••• 1234" maxlength="19" class="w-full px-3 py-2.5 rounded-xl bg-white border border-emerald-900/15 text-sm font-mono text-emerald-950">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-950 mb-1">Masa Berlaku (MM/YY)</label>
+                        <input type="text" id="cardExpiryInput" placeholder="12/28" maxlength="5" class="w-full px-3 py-2.5 rounded-xl bg-white border border-emerald-900/15 text-sm font-mono text-emerald-950">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-950 mb-1">CVV / CVC</label>
+                        <input type="password" id="cardCvvInput" placeholder="123" maxlength="4" class="w-full px-3 py-2.5 rounded-xl bg-white border border-emerald-900/15 text-sm font-mono text-emerald-950">
+                    </div>
+                </div>
+
+                <div class="flex gap-3">
+                    <button type="button" onclick="goToOrderStep(1, true)" class="px-5 py-3.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-sm rounded-xl transition">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+                    </button>
+                    <button type="button" id="confirmPayBtn" onclick="processInstantPayment()" class="flex-grow py-3.5 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-emerald-950 font-extrabold text-sm rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-lock"></i> BAYAR SEKARANG
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 3: E-TIKET & BUKTI PEMBAYARAN LUNAS -->
+            <div id="orderStep3" class="hidden space-y-5">
+                <div class="text-center space-y-2 py-2">
+                    <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl mx-auto shadow-inner">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <span class="inline-block px-3 py-1 bg-emerald-800 text-gold-300 text-[10px] font-extrabold uppercase tracking-widest rounded-full">Pembayaran Lunas</span>
+                    <h4 class="font-serif text-2xl font-bold text-emerald-950">E-Tiket Wisata Siap!</h4>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-emerald-50 border-2 border-dashed border-emerald-800/30 space-y-3 text-xs">
+                    <div class="flex items-center justify-between border-b border-emerald-900/10 pb-3">
+                        <div>
+                            <span class="text-[10px] uppercase text-emerald-700 font-bold block">Kode Booking</span>
+                            <span id="receiptCode" class="font-mono text-lg font-extrabold text-emerald-950">PWI-2026-0000</span>
+                        </div>
+                        <button type="button" onclick="copyBookingCode()" class="px-3 py-1.5 bg-white border border-emerald-900/15 hover:border-gold-500 text-emerald-900 font-bold rounded-lg transition">
+                            <i class="fa-regular fa-copy mr-1"></i> Salin
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <span class="text-emerald-700 block">Destinasi</span>
+                            <strong id="receiptDest" class="text-emerald-950">-</strong>
+                        </div>
+                        <div>
+                            <span class="text-emerald-700 block">Tanggal Berangkat</span>
+                            <strong id="receiptDate" class="text-emerald-950">-</strong>
+                        </div>
+                        <div>
+                            <span class="text-emerald-700 block">Paket &amp; Peserta</span>
+                            <strong id="receiptPackage" class="text-emerald-950">-</strong>
+                        </div>
+                        <div>
+                            <span class="text-emerald-700 block">Pemesan</span>
+                            <strong id="receiptCustomer" class="text-emerald-950">-</strong>
+                        </div>
+                        <div>
+                            <span class="text-emerald-700 block">Metode Pembayaran</span>
+                            <strong id="receiptMethod" class="text-emerald-950">-</strong>
+                        </div>
+                        <div>
+                            <span class="text-emerald-700 block">Waktu Bayar</span>
+                            <strong id="receiptPaidAt" class="text-emerald-950">-</strong>
+                        </div>
+                    </div>
+                    <div class="border-t border-emerald-900/10 pt-3 flex items-center justify-between">
+                        <span class="font-bold text-emerald-950 text-sm">Total Dibayar</span>
+                        <span id="receiptTotal" class="font-serif text-xl font-extrabold text-gold-700">Rp 0</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button type="button" onclick="window.print()" class="flex-1 py-3 bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-print"></i> Cetak / Simpan PDF Tiket
+                    </button>
+                    <button type="button" onclick="closeOrderModal()" class="flex-1 py-3 bg-gold-500 hover:bg-gold-600 text-emerald-950 font-bold text-xs rounded-xl transition">
+                        Selesai
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: RIWAYAT PESANAN / TIKET SAYA -->
+    <div id="ordersHistoryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="relative w-full max-w-xl glass-card rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-emerald-900/10 pb-4">
+                <h3 class="font-serif text-2xl font-bold text-emerald-950 flex items-center gap-2">
+                    <i class="fa-solid fa-ticket text-gold-600"></i> Tiket &amp; Pesanan Saya
+                </h3>
+                <button onclick="closeOrdersHistoryModal()" class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-900 flex items-center justify-center hover:bg-gold-500 hover:text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="ordersHistoryList" class="space-y-3 overflow-y-auto pr-1"></div>
+        </div>
+    </div>
+
+    <!-- AUDIO BGM -->
+    <audio id="bgmAudio" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
